@@ -54,15 +54,15 @@ jobs:
           test -n "$KEY_ALIAS"
           test -n "$KEY_PASSWORD"
 
-          KEYSTORE_FILE="$RUNNER_TEMP/desol-release.p12"
+          KEYSTORE_FILE="$RUNNER_TEMP/desol-release.jks"
           printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > "$KEYSTORE_FILE"
           test -s "$KEYSTORE_FILE"
 
-          echo "Checking PKCS12 keystore..."
-          keytool -list -storetype PKCS12 -keystore "$KEYSTORE_FILE" \
+          echo "Checking JKS keystore..."
+          keytool -list -storetype JKS -keystore "$KEYSTORE_FILE" \
             -storepass "$KEYSTORE_PASSWORD"
           echo "Checking configured alias..."
-          keytool -list -storetype PKCS12 -keystore "$KEYSTORE_FILE" \
+          keytool -list -storetype JKS -keystore "$KEYSTORE_FILE" \
             -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
           echo "Keystore validation successful."
 
@@ -74,7 +74,7 @@ jobs:
           "$BT_DIR/zipalign" -f -p 4 "$APK" "$RUNNER_TEMP/desol-release-aligned.apk"
           "$BT_DIR/apksigner" sign \
             --ks "$KEYSTORE_FILE" \
-            --ks-type PKCS12 \
+            --ks-type JKS \
             --ks-key-alias "$KEY_ALIAS" \
             --ks-pass env:KEYSTORE_PASSWORD \
             --key-pass env:KEY_PASSWORD \

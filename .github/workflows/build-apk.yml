@@ -25,6 +25,11 @@ jobs:
           mkdir project
           unzip -o "$ZIP_FILE" -d project
 
+      - name: Fix Compose setContent import
+        run: |
+          FILE="project/app/src/main/java/com/desol/exambro/MainActivity.kt"
+          grep -q '^import androidx.activity.compose.setContent$' "$FILE" || sed -i '/^package /a import androidx.activity.compose.setContent' "$FILE"
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:

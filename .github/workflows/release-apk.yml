@@ -58,7 +58,10 @@ jobs:
           printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > "$KEYSTORE_FILE"
           test -s "$KEYSTORE_FILE"
 
-          echo "Checking PKCS12 keystore and alias..."
+          echo "Checking PKCS12 keystore..."
+          keytool -list -storetype PKCS12 -keystore "$KEYSTORE_FILE" \
+            -storepass "$KEYSTORE_PASSWORD"
+          echo "Checking configured alias..."
           keytool -list -storetype PKCS12 -keystore "$KEYSTORE_FILE" \
             -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
           echo "Keystore validation successful."
